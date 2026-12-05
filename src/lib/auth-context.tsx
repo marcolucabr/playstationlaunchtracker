@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Session, User } from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { recordLogin, heartbeatSession, endSession } from "@/lib/sessions.functions";
 
@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, sess) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, sess: Session | null) => {
       setSession(sess);
       setUser(sess?.user ?? null);
 
@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     });
 
-    supabase.auth.getSession().then(async ({ data: { session: sess } }) => {
+    supabase.auth.getSession().then(async ({ data: { session: sess } }: { data: { session: Session | null } }) => {
       setSession(sess);
       setUser(sess?.user ?? null);
       if (sess?.user) {

@@ -10,7 +10,6 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart({
       server: {
-        preset: "node-server",
         entry: "src/server.ts",
       },
     }),

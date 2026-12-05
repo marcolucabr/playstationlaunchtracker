@@ -239,7 +239,7 @@ export async function runMarketScan(
         ean,
         ran_at: new Date().toISOString(),
       },
-    }).then(() => {}).catch(() => {});
+    }).then(() => {}, () => {});
   }
 
   return { scanned: totalScanned, violations: totalViolations };
